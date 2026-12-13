@@ -81,16 +81,18 @@ module "EBS_Volume_Module" {
 }
 
 module "ECS_Conf_Module"{
-  source                  = "./ECS-Conf"
-  project_environment     = var.project_environment
-  aws_account_id          = var.aws_account_id
-  desired_tasks           = var.desired_tasks
-  jenkins_image_name      = var.jenkins_image_name
-  garafana_image_name     = var.garafana_image_name
-  efs_id                  = module.EFS_Module.efs_system_id
-  enable_garafana         = var.enable_garafana
-  vpc_id                  = module.VPC_Module.VPC_Terraform_Output.id
-  subnet_a                = module.VPC_Module.VPC_Subnet_A_Output.id
+  source                        = "./ECS-Conf"
+  project_environment           = var.project_environment
+  aws_account_id                = var.aws_account_id
+  desired_tasks                 = var.desired_tasks
+  jenkins_image_name            = var.jenkins_image_name
+  garafana_image_name           = var.garafana_image_name
+  efs_id                        = module.EFS_Module.efs_system_id
+  enable_garafana               = var.enable_garafana
+  vpc_id                        = module.VPC_Module.VPC_Terraform_Output.id
+  subnet_a                      = module.VPC_Module.VPC_Subnet_A_Output.id
+  BastionHost_SecurityGroup_ID  = module.EC2_Module.BastionHost_SecurityGroup_Id
+  ecs_task_security_group_ID    = module.EC2_Module.ecs_jenkins_securitygroup_id
 }
 
 output "efs_system_id" {

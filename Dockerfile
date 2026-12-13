@@ -1,6 +1,9 @@
 FROM jenkins/jenkins:2.580.2-jdk21
 USER root
 
+RUN apt-get update && apt-get install -y --no-install-recommends iputils-ping \
+    && rm -rf /var/lib/apt/lists/*
+    
 RUN apt-get update && apt-get install -y lsb-release ca-certificates curl vim wget gnupg git awscli jq less && \
     # Terraform repo
     wget -O- https://apt.releases.hashicorp.com/gpg | \
@@ -27,7 +30,9 @@ RUN apt-get update && apt-get install -y lsb-release ca-certificates curl vim wg
 
 # Ensure JENKINS_HOME exists with correct ownership before plugin install
 RUN mkdir -p /var/jenkins_home && \
+    mkdir -p /efs-mount/jenkins && \
     chown -R jenkins:jenkins /var/jenkins_home && \
+    chown -R jenkins:jenkins /efs-mount/jenkins && \
     chmod -R u+rwx /var/jenkins_home && \
     mkdir -p /app/Terraform
 

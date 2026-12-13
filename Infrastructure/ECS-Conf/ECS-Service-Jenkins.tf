@@ -1,3 +1,10 @@
+variable "BastionHost_SecurityGroup_ID"{
+    type = string
+}
+
+variable "ecs_task_security_group_ID"{
+    type = string
+}
 #Create the Jenkins Service
 resource "aws_ecs_service" "Jenkins-Service" {
     name                        = "jenkins-service-${var.project_environment}"
@@ -10,7 +17,7 @@ resource "aws_ecs_service" "Jenkins-Service" {
     
     network_configuration {                                        # block, not = {}
         assign_public_ip = true
-        security_groups  = [aws_security_group.ecs_task_securitygroup.id]
+        security_groups  = [var.ecs_task_security_group_ID, var.BastionHost_SecurityGroup_ID]
         subnets          = [var.subnet_a]             # must be a list
     }
 }
@@ -29,7 +36,7 @@ resource "aws_ecs_task_definition" "jenkins-task" {
         name = "jenkins-home"
         efs_volume_configuration {
             file_system_id = var.efs_id
-            root_directory = "/jenkins"
+            root_directory = "/jenkins_home" #Set the root so that it starts from / and uses the value in containerPath to actually mount the EFS
         }
     }
 
@@ -49,7 +56,7 @@ resource "aws_ecs_task_definition" "jenkins-task" {
         
         mountPoints = [
             {
-                sourceVolume  = "jenkins-home"    # must match volume name above
+                sourceVolume  = "jenkins-home"    # must match volume name above in line 35
                 containerPath = "/var/jenkins_home"
                 readOnly      = false
             }

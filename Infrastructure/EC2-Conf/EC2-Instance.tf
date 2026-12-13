@@ -178,10 +178,6 @@ output "BastionHost_PrivateIp_Output" {
   value = aws_instance.BastionHost.private_ip
 }
 
-output "BastionHost_SecurityGroup_Id" {
-  value = module.SecurityGroups_Module.BastionHostSecurityGroup_Id_Output
-}
-
 # Private Host Outputs
 output "PrivateHost_Output_Id" {
   value = one(aws_instance.PrivateHost[*].id)
@@ -189,9 +185,5 @@ output "PrivateHost_Output_Id" {
 
 output "PrivateHost_PrivateIp_Output" {
   value = one(aws_instance.PrivateHost[*].private_ip)
-}
-
-output "PrivateHost_SecurityGroup_Id" {
-  value = one(module.SecurityGroups_Module.PrivateHostSecurityGroup_Id_Output[*])
 }
 
