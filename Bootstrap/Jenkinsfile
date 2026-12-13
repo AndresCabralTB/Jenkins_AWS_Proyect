@@ -11,6 +11,11 @@ pipeline {
 
 
     stages {
+        stage('Check AWS Identity') {
+            steps {
+                sh 'aws sts get-caller-identity'
+            }
+        }
         stage('Resolve Environments') {
             steps {
                 script {
