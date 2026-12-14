@@ -3,7 +3,7 @@ variable "project_environment" {
 }
 
 resource "aws_s3_bucket" "vpn_config_bucket"{
-    bucket = "ovpn-files"
+    bucket = "cloud-cabral-ovpn-files"
     tags = {
         Name = "cloud-cabral-ovpn-files"
     }
