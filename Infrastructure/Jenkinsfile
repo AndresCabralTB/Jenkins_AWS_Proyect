@@ -85,8 +85,8 @@ pipeline {
 
                         sh """
                             echo 'Destroying ${deployEnv}'
-                            aws s3 rm s3://cloud-cabral-ovpn-files/${deployEnv}/ --recursive --exclude ""
-                            echo 'Remove file from s3://cloud-cabral-ovpn-files/${deployEnv}'
+                            #aws s3 rm s3://cloud-cabral-ovpn-files/${deployEnv}/ --recursive --exclude ""
+                            #echo 'Remove file from s3://cloud-cabral-ovpn-files/${deployEnv}'
 
                             cd ${env.HOME_DIR}
                             terraform init
