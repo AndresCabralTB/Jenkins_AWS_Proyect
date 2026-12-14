@@ -50,7 +50,7 @@ resource "aws_s3_bucket" "artifacts-cloud" {
 
 resource "aws_s3_object" "artifacts" {
     bucket = "cabral-terraform-${var.project_environment}"
-    key    = "artifacts-cloud"
+    key    = "artifacts-cloud/"
 }
 
 ###############JENKINS FOLDERS#################
