@@ -8,8 +8,6 @@ terraform {
   }
 
     backend "s3" {
-        bucket = "cabral-terraform-${var.project_environment}/jenkins-project-bootstrap"
-        key    = "terraform.tfstate"
         region = "us-east-1"
     }
 
