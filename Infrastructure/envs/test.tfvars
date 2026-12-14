@@ -1,8 +1,8 @@
 aws_account_id = "718254829448"
 project_environment  = "test"
-force_redeploy = true
+force_redeploy = false
 backup_on_destroy = false
-#force_destroy = false
+force_destroy = true
 enable_vpn = false
 enable_cloudwatch_rule = false
 desired_tasks = 0
