@@ -9,7 +9,7 @@ pipeline {
         HOME_DIR                = "Infrastructure"
         AWS_ACCESS_KEY_ID       = credentials('Jenkins-infrastructure-access-key')
         AWS_SECRET_ACCESS_KEY   = credentials('Jenkins-infrastructure-secret-access-key')
-        NGROK_TOKEN             = credentials('NGROK_TOKEN')
+        //NGROK_TOKEN             = credentials('NGROK_TOKEN')
         TF_VAR_workspace        = "${WORKSPACE}"
         TF_VAR_project_region   = "us-east-1"
         SECRET_FILE             = credentials('BastionHost_IPs')
