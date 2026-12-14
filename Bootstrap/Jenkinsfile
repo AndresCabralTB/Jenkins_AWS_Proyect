@@ -110,10 +110,7 @@ pipeline {
                     env.DEPLOY_TARGETS.split(',').each { deployEnv ->
                         sh """
                             cd ${env.HOME_DIR}
-                            terraform init -reconfigure \
-                                -backend-config="bucket=cabral-terraform-${deployEnv}" \
-                                -backend-config="key=jenkins-project-bootstrap/terraform.tfstate" \
-                                -backend-config="region=us-east-1"
+                            terraform init
                             terraform workspace select ${deployEnv} || terraform workspace new ${deployEnv}
                             terraform plan -var-file=envs/${deployEnv}.tfvars --out=tfplan
                             terraform apply tfplan 
