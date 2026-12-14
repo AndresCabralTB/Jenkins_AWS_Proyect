@@ -10,7 +10,7 @@ resource "aws_s3_bucket" "vpn_config_bucket"{
 }
 
 resource "aws_s3_object" "vpn_config_folder" {
-    bucket = "cabral-terraform-${project_environment}"
+    bucket = "cabral-terraform-${var.project_environment}"
     key    = "ovpn-files/"
 }
 
@@ -49,7 +49,7 @@ resource "aws_s3_bucket" "artifacts-cloud" {
 }
 
 resource "aws_s3_object" "artifacts" {
-    bucket = "cabral-terraform-${project_environment}"
+    bucket = "cabral-terraform-${var.project_environment}"
     key    = "artifacts-cloud"
 }
 
