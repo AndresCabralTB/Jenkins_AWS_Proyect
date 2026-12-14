@@ -1,5 +1,5 @@
 aws_account_id = "718254829448"
-project_environment  = "test"
+project_environment  = "devl"
 force_redeploy = true
 backup_on_destroy = false
 #force_destroy = false
