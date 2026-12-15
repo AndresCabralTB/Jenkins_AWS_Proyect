@@ -8,26 +8,20 @@ variable "project_environment" {
 #####################################################
 
 # Jenkins buckets to store terraform state files of docker pipeline
-resource "aws_s3_bucket" "jenkins-project-docker"{
-    bucket = "jenkins-project-docker"
-    tags = {
-        Name = "jenkins-project-docker"
-    }
-    lifecycle {
-        prevent_destroy = true
-    }
-}
+# resource "aws_s3_bucket" "jenkins-project-docker"{
+#     bucket = "jenkins-project-docker"
+#     tags = {
+#         Name = "jenkins-project-docker"
+#     }
+# }
 
-# Jenkins buckets to store terraform state files of infrastructure pipeline
-resource "aws_s3_bucket" "jenkins-project-infrastructure"{
-    bucket = "jenkins-project-infrastructure"
-    tags = {
-        Name = "jenkins-project-infrastructure"
-    }
-    lifecycle {
-        prevent_destroy = true
-    }
-}
+# # Jenkins buckets to store terraform state files of infrastructure pipeline
+# resource "aws_s3_bucket" "jenkins-project-infrastructure"{
+#     bucket = "jenkins-project-infrastructure"
+#     tags = {
+#         Name = "jenkins-project-infrastructure"
+#     }
+# }
 
 # resource "aws_s3_bucket" "vpn_config_bucket"{
 #     bucket = "cloud-cabral-ovpn-files"
@@ -66,7 +60,7 @@ resource "aws_s3_object" "vpn_config_folder" {
 
 resource "aws_s3_object" "docker_volumes_folder" {
     bucket = "cabral-terraform-${var.project_environment}"
-    key    = "docker-volumes/${var.project_environment}/"  # Trailing slash makes it a folder
+    key    = "docker-volumes/"  # Trailing slash makes it a folder
 }
 
 resource "aws_s3_object" "artifacts" {
