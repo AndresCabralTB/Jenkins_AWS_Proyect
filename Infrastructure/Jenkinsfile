@@ -1,0 +1,186 @@
+/******************************************************************************************/
+// AUDIT TRAIL - version 2.0.0 May 16th 2026
+/******************************************************************************************/
+
+pipeline {
+    agent any
+
+    environment {
+        HOME_DIR                = "Infrastructure"
+        AWS_ACCESS_KEY_ID       = credentials('Jenkins-infrastructure-access-key')
+        AWS_SECRET_ACCESS_KEY   = credentials('Jenkins-infrastructure-secret-access-key')
+        NGROK_TOKEN             = credentials('NGROK_TOKEN')
+        TF_VAR_workspace        = "${WORKSPACE}"
+        TF_VAR_project_region   = "us-east-1"
+        SECRET_FILE             = credentials('BastionHost_IPs')
+        SKIP_PIPELINE           = false
+    }
+
+    stages {
+
+        stage('Resolve Environments') {
+            steps {
+                script {
+                    def envFiles = findFiles(glob: "${env.HOME_DIR}/envs/*.tfvars")
+
+                    // Build a list of envs to deploy/destroy based on flags
+                    def deployTargets  = []
+                    def destroyTargets = []
+
+                    envFiles.each { file ->
+                        def content   = readFile(file.path)
+                        def deployEnv = file.name.replace('.tfvars', '')
+
+                        def forceRedeploy = content =~ /force_redeploy\s*=\s*true/
+                        def forceDestroy  = content =~ /force_destroy\s*=\s*true/
+                
+                        if (forceDestroy) {
+                            echo "${deployEnv}: force_destroy = true → queued for destroy"
+                            destroyTargets << deployEnv
+                        } else if (forceRedeploy) {
+                            echo "${deployEnv}: force_redeploy = true → queued for deploy"
+                            deployTargets << deployEnv
+                        } else {
+                            echo "${deployEnv}: no flags set → skipping"
+                        }
+
+                        if (deployTargets.isEmpty() && destroyTargets.isEmpty()) {
+                            env.SKIP_PIPELINE = true
+                        }
+                    }
+
+                    //if (deployTargets.isEmpty() && destroyTargets.isEmpty()) {
+                    //    echo "No environments flagged — nothing to do"
+                    //    currentBuild.result = 'NOT_BUILT'
+                    //}
+
+                    // Store as comma-separated strings for downstream stages
+                    env.DEPLOY_TARGETS  = deployTargets.join(',')
+                    env.DESTROY_TARGETS = destroyTargets.join(',')
+
+                    echo "Deploy targets:  ${env.DEPLOY_TARGETS}"
+                    echo "Destroy targets: ${env.DESTROY_TARGETS}"
+                }
+            }
+        }
+        stage('Terraform Destroy') {
+            when {
+                expression { env.DESTROY_TARGETS?.trim() }
+            }
+            steps {
+                script {
+                    env.DESTROY_TARGETS.split(',').each { deployEnv ->
+
+                        def content = readFile("${env.HOME_DIR}/envs/${deployEnv}.tfvars")
+                        def backup_on_destroy = content.contains ('backup_on_destroy = true')
+
+                        if(backup_on_destroy){
+                            sh """
+                            cd ${env.HOME_DIR}/Destroy-Conf && ./EC2-Backups.sh ${deployEnv}
+                            echo 'Successfully made EC2 Instance Backups'
+                            """
+                        } else {
+                            echo "${deployEnv}: backup_on_destroy = false - Skipping EC2 Instance Backups"
+                        }
+
+                        sh """
+                            echo 'Destroying ${deployEnv}'
+                            #aws s3 rm s3://cloud-cabral-ovpn-files/${deployEnv}/ --recursive --exclude ""
+                            #echo 'Remove file from s3://cloud-cabral-ovpn-files/${deployEnv}'
+
+                            cd ${env.HOME_DIR}
+                            terraform init
+                            terraform workspace select ${deployEnv}
+
+                            terraform plan \
+                                -destroy \
+                                -var-file=envs/${deployEnv}.tfvars \
+                                -var-file=${env.SECRET_FILE} \
+                                -out=destroy.tfplan
+
+                            terraform apply -auto-approve destroy.tfplan
+                        """
+                    }
+                }
+            }
+        }
+
+        stage('Terraform Init & Deploy') {
+            when {
+                expression { env.DEPLOY_TARGETS?.trim() }
+            }
+            steps {
+                script {
+                    env.DEPLOY_TARGETS.split(',').each { deployEnv ->
+                        sh """
+                            echo 'Deploying ${deployEnv}'
+                            cd ${env.HOME_DIR}
+                            chmod -R +rx *
+                            terraform init
+                            terraform workspace select ${deployEnv} || terraform workspace new ${deployEnv}
+                            terraform plan -var-file=envs/${deployEnv}.tfvars -var-file=${env.SECRET_FILE} --out=tfplan
+                            terraform apply tfplan 
+                        """
+                    }
+                }
+            }
+        }
+
+        stage('OVPN File Configuration') {
+            when {
+                expression { env.DEPLOY_TARGETS?.trim() }
+            }
+            steps {
+                script {
+                    env.DEPLOY_TARGETS.split(',').each { deployEnv ->
+                        def content    = readFile("${env.HOME_DIR}/envs/${deployEnv}.tfvars")
+                        def deployVpn = content.contains('enable_vpn = true')
+
+                        if (deployVpn) {
+                            echo "${deployEnv}: enable_vpn = true → configuring OVPN"
+
+                            sh """
+                                cd "${env.HOME_DIR}/Client-VPN-Conf/"
+
+                                ENDPOINT_ID=\$(aws ec2 describe-client-vpn-endpoints \
+                                    --region "${env.TF_VAR_project_region}" \
+                                    --filters "Name=tag:Environment,Values=${deployEnv}" \
+                                    --query 'ClientVpnEndpoints[0].ClientVpnEndpointId' \
+                                    --output text)
+
+                                aws ec2 export-client-vpn-client-configuration \
+                                    --region "${env.TF_VAR_project_region}" \
+                                    --client-vpn-endpoint-id \$ENDPOINT_ID \
+                                    --output text > downloaded-${deployEnv}.ovpn
+                            """
+                            sh "cd ${env.HOME_DIR}/Client-VPN-Conf/ && ./generate_ovpn.sh andres downloaded-${deployEnv}.ovpn ${env.WORKSPACE}/${env.HOME_DIR} ${deployEnv}"
+                            sh "aws s3 cp ${env.HOME_DIR}/Client-VPN-Conf/andres-${deployEnv}.ovpn s3://cloud-cabral-ovpn-files/${deployEnv}/andres-${deployEnv}.ovpn"
+                        } else {
+                            echo "${deployEnv}: enable_vpn = false → skipping OVPN"
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always{
+            script { 
+                if (env.SKIP_PIPELINE) {
+                    echo "Pipeline skipped — no environments flagged for deploy or destroy"
+                }
+            }
+            
+        }
+        success {
+            echo "Pipeline completed successfully — deployed: ${env.DEPLOY_TARGETS} | destroyed: ${env.DESTROY_TARGETS}"
+        }
+        unsuccessful {
+            echo "Pipeline failed — deployed: ${env.DEPLOY_TARGETS} | destroyed: ${env.DESTROY_TARGETS}"
+        }
+        changed {
+            echo "Infrastructure state changed"
+        }
+    }
+}

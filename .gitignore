@@ -1,0 +1,35 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.exe
+crash.log
+.terraform.lock.hcl
+echo ".terraform/" >> .gitignore
+
+# macOS
+.DS_Store
+
+# Optional: sensitive variable files
+#*.tfvars
+#*.tfvars.json
+secrets.tf
+
+#Certificates for Client VPN
+/Infrastructure/VPN_Auth_Certificates/
+*.ovpn
+
+#Env
+*.env
+Bootstrap/.env
+Infrastructure/.env
+Docker/.env
+
+#Logs
+/Docker/logs/*
+#Docker volumes
+/Docker/Volumes/*
+Docker/Volumes/jenkins-data-backup.tar.gz
+
+# Ips
+Infrastructure/envs/ips.tfvars
