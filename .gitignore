@@ -21,6 +21,9 @@ secrets.tf
 
 #Env
 *.env
+Bootstrap/.env
+Infrastructure/.env
+Docker/.env
 
 #Logs
 /Docker/logs/*
