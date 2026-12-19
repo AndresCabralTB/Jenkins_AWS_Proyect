@@ -11,7 +11,7 @@ resource "aws_ecs_service" "Garafana-Service" {
     network_configuration {                                        # block, not = {}
         assign_public_ip = true
         security_groups  = [aws_security_group.Jenkins-Security-Group.id]
-        subnets          = [data.subnet_A.id]             # must be a list
+        subnets          = [var.subnet_a]             # must be a list
     }
 }
 
