@@ -32,7 +32,7 @@ data "aws_iam_role" "ecs-task-role"{
 resource "aws_efs_mount_target" "efs_mount_target" {
   file_system_id    = data.aws_efs_file_system.efs_file_system_id.id
   subnet_id         = data.aws_subnet.subnet_A.id
-  security_groups   = [data.aws_security_group.BastionHost_SG.id]
+  security_groups   = [data.aws_security_group.BastionHost_SG.id, module.Docker_Module.EFS-Security-Group-Id]
 }
 
 # output "efs_system_id" {
