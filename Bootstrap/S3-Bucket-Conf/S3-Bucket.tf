@@ -62,7 +62,7 @@ resource "aws_s3_object" "vpn_config_folder" {
 
 resource "aws_s3_object" "docker_volumes_folder" {
     bucket = "cabral-terraform-${var.project_environment}"
-    key    = "docker-volumes/${var.project_environment}/"  # Trailing slash makes it a folder
+    key    = "docker-volumes/"  # Trailing slash makes it a folder
 }
 
 resource "aws_s3_object" "artifacts" {
