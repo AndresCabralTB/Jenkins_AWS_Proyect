@@ -5,25 +5,34 @@ resource "aws_security_group" "EFS-Security-Group" {
   vpc_id      = data.aws_vpc.vpc.id
 
   tags = {
-    Name = "Jenkins-Security-Group-${var.project_environment}"
+    Name = "EFS-Security-Group-${var.project_environment}"
   }
 }
 
 resource "aws_vpc_security_group_ingress_rule" "EFS-Ingress-Rules" {
-  security_group_id     = aws_security_group.EFS-Security-Group.id
-  cidr_ipv4             = "0.0.0.0/0"
-  from_port             = 2049
-  ip_protocol           = "tcp"
-  to_port               = 2049
+  security_group_id                   = aws_security_group.EFS-Security-Group.id
+  referenced_security_group_id        = aws_security_group.Jenkins-Security-Group.id
+  from_port                           = 2049
+  ip_protocol                         = "tcp"
+  to_port                             = 2049
+
+  tags = {
+    Name = "EFS-Ingress-Rules-${var.project_environment}"
+  }
+
 }
 
 
 resource "aws_vpc_security_group_egress_rule" "EFS-Engress-Rules" {
   security_group_id   = aws_security_group.EFS-Security-Group.id
-  cidr_ipv4           = "0.0.0.0/0"
-  from_port           = 2049
-  ip_protocol         = "tcp"
-  to_port             = 2049
+  referenced_security_group_id        = aws_security_group.Jenkins-Security-Group.id
+  from_port                           = 2049
+  ip_protocol                         = "tcp"
+  to_port                             = 2049
+  
+  tags = {
+    Name = "EFS-Engress-Rules-${var.project_environment}"
+  }
 }
 
 #### Jenkins Security Group #### 
@@ -39,7 +48,8 @@ resource "aws_security_group" "Jenkins-Security-Group" {
 
 resource "aws_vpc_security_group_ingress_rule" "Jenkins-Ingress-Rules" {
   security_group_id                     = aws_security_group.Jenkins-Security-Group.id
-  referenced_security_group_id          = aws_security_group.EFS-Security-Group.id
+  #referenced_security_group_id          = aws_security_group.EFS-Security-Group.id
+  cidr_ipv4 = "0.0.0.0/0"
   from_port                             = 22
   ip_protocol                           = "tcp"
   to_port                               = 22
@@ -48,7 +58,8 @@ resource "aws_vpc_security_group_ingress_rule" "Jenkins-Ingress-Rules" {
 
 resource "aws_vpc_security_group_egress_rule" "Jenkins-Engress-Rules" {
   security_group_id                     = aws_security_group.Jenkins-Security-Group.id
-  referenced_security_group_id          = aws_security_group.EFS-Security-Group.id
+  #referenced_security_group_id          = aws_security_group.EFS-Security-Group.id
+  cidr_ipv4 = "0.0.0.0/0"
   from_port                             = 22
   ip_protocol                           = "tcp"
   to_port                               = 22
