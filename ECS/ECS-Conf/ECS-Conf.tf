@@ -37,12 +37,6 @@ data "aws_vpc" "vpc"{
   }
 }
 
-data "aws_efs_file_system" "efs_tag" {
-  tags = {
-    Name = "efs-docker-volumes-${var.project_environment}"
-  }
-} 
-
 data "aws_iam_role" "ecs-task-role"{
     name = "ecs-role-${var.project_environment}"
 }
