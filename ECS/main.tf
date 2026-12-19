@@ -1,12 +1,12 @@
 module "Docker_Module"{
-    source                      = "./ECS-Conf"
-    project_environment         = var.project_environment
-    aws_account_id              = var.aws_account_id
-    desired_tasks               = var.desired_tasks
-    jenkins_image_name          = var.jenkins_image_name
-    garafana_image_name         = var.garafana_image_name
-    efs_id                      = data.aws_efs_file_system.efs_file_system_id
-    enable_garafana             = var.enable_garafana
-    subnet_a                    = data.aws_subnet.subnet_A.id
+    source                          = "./ECS-Conf"
+    project_environment             = var.project_environment
+    aws_account_id                  = var.aws_account_id
+    desired_tasks                   = var.desired_tasks
+    jenkins_image_name              = var.jenkins_image_name
+    garafana_image_name             = var.garafana_image_name
+    efs_id                          = data.aws_efs_file_system.efs_file_system_id.id
+    enable_garafana                 = var.enable_garafana
+    subnet_a                        = data.aws_subnet.subnet_A.id
     BastionHost_SecurityGroup_ID    = data.aws_security_group.BastionHost_SG.id
 }

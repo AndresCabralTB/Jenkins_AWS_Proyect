@@ -37,3 +37,8 @@ variable "enable_garafana" {
     type = bool
     default = false
 }
+
+variable "force_redeploy" {
+    type = bool
+    default = false
+}
