@@ -9,4 +9,6 @@ module "Docker_Module"{
     enable_garafana                 = var.enable_garafana
     subnet_a                        = data.aws_subnet.subnet_A.id
     BastionHost_SecurityGroup_ID    = data.aws_security_group.BastionHost_SG.id
+    network_ip                      = var.network_ip
+    jenkins_port                    = var.jenkins_port
 }

@@ -2,6 +2,9 @@ variable "BastionHost_SecurityGroup_ID"{
     type = string
 }
 
+variable "jenkins_port"{
+    type = number
+}
 #Create the Jenkins Service
 resource "aws_ecs_service" "Jenkins-Service" {
     name                        = "jenkins-service-${var.project_environment}"
@@ -46,8 +49,8 @@ resource "aws_ecs_task_definition" "jenkins-task" {
         essential = true
         portMappings = [
             {
-            containerPort = 8080
-            hostPort      = 8080
+            containerPort = "${var.jenkins_port}"
+            hostPort      = "${var.jenkins_port}"
             }
         ]
         

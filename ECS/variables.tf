@@ -42,3 +42,12 @@ variable "force_redeploy" {
     type = bool
     default = false
 }
+
+variable "jenkins_port"{
+    type = number
+}
+
+variable "network_ip"{
+    type = string
+    default = "0.0.0.0/0"
+}
