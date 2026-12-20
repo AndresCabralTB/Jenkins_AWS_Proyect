@@ -65,6 +65,10 @@ resource "aws_vpc_security_group_ingress_rule" "Jenkins-Ingress-Rules-Network-Ip
   from_port                             = "${var.jenkins_port}"
   ip_protocol                           = "tcp"
   to_port                               = "${var.jenkins_port}"
+
+  tags = {
+    Name = "Jenkins-Network-Ip-SGroup-${var.project_environment}"
+  }
 }
 
 resource "aws_vpc_security_group_egress_rule" "Jenkins-Engress-Rules" {
