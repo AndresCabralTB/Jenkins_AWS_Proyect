@@ -16,7 +16,7 @@ resource "aws_ecs_service" "Jenkins-Service" {
     cluster                     = aws_ecs_cluster.docker-cluster.id
     task_definition             = aws_ecs_task_definition.jenkins-task.arn
     desired_count               = var.desired_tasks
-    launch_type                 = "FARGATE"  # or "EC2"
+    launch_type                 = "EC2"  # or "EC2"
     enable_execute_command      = true        # add to allow connections to the docker container
     
     
@@ -30,8 +30,8 @@ resource "aws_ecs_service" "Jenkins-Service" {
 # Create the task definition for the Jenkins ECS Task
 resource "aws_ecs_task_definition" "jenkins-task" {
     family                   = var.project_environment
-    network_mode             = "awsvpc"        # required for Fargate
-    requires_compatibilities = ["FARGATE"]     # required for Fargate
+    #network_mode             = "awsvpc"        # required for Fargate
+    #requires_compatibilities = ["FARGATE"]     # required for Fargate
     cpu                      = "1024"           # task-level, not container-level
     memory                   = "2048"           # task-level
     execution_role_arn       = data.aws_iam_role.ecs-task-role.arn
