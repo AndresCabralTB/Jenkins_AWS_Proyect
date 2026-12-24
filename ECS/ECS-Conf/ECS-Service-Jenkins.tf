@@ -5,6 +5,11 @@ variable "BastionHost_SecurityGroup_ID"{
 variable "jenkins_port"{
     type = number
 }
+
+variable "efs_dns_name" {
+    type = string
+}
+
 #Create the Jenkins Service
 resource "aws_ecs_service" "Jenkins-Service" {
     name                        = "jenkins-service-${var.project_environment}"
@@ -34,9 +39,21 @@ resource "aws_ecs_task_definition" "jenkins-task" {
 
     volume {
         name = "jenkins-home"
-        efs_volume_configuration {
+        /*efs_volume_configuration {
             file_system_id = var.efs_id
             root_directory = "/jenkins_home" #Set the root so that it starts from / and uses the value in containerPath to actually mount the EFS
+        }*/
+
+        docker_volume_configuration {
+            scope = "shared"
+            autoprovision = true
+            driver = "local"
+
+            driver_opts = {
+                "type"      = "nfs"
+                "device"    = "${var.efs_dns_name}:/"
+                "o"         = "addr=${var.efs_dns_name},rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport"
+            }
         }
     }
 

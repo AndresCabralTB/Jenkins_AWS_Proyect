@@ -6,6 +6,7 @@ module "Docker_Module"{
     jenkins_image_name              = var.jenkins_image_name
     garafana_image_name             = var.garafana_image_name
     efs_id                          = data.aws_efs_file_system.efs_file_system_id.id
+    efs_dns_name                    = data.aws_efs_file_system.efs_file_system_id.dns_name
     enable_garafana                 = var.enable_garafana
     subnet_a                        = data.aws_subnet.subnet_A.id
     BastionHost_SecurityGroup_ID    = data.aws_security_group.BastionHost_SG.id
