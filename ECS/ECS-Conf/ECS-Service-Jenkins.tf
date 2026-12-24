@@ -51,7 +51,7 @@ resource "aws_ecs_task_definition" "jenkins-task" {
 
             driver_opts = {
                 "type"      = "nfs"
-                "device"    = "${var.efs_dns_name}:/"
+                "device"    = "${var.efs_dns_name}:/jenkins_home"
                 "o"         = "addr=${var.efs_dns_name},rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport"
             }
         }
