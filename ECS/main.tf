@@ -9,7 +9,7 @@ module "ECS_Module"{
     efs_dns_name                    = data.aws_efs_file_system.efs_file_system_id.dns_name
     enable_garafana                 = var.enable_garafana
     subnet_a                        = data.aws_subnet.subnet_A.id
-    BastionHost_SecurityGroup_ID    = data.aws_security_group.BastionHost_SG.id
+    Baseline-EC2-Security-Group-Id  = data.aws_security_group.BastionHost_SG.id
     network_ip                      = var.network_ip
     jenkins_port                    = var.jenkins_port
     IAM_Instance_Profile            = var.iam_instance_profile
