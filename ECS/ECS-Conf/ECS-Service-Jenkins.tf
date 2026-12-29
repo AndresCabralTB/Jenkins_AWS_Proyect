@@ -41,7 +41,7 @@ resource "aws_ecs_task_definition" "jenkins-task" {
     volume {
         name = "jenkins-home"
         efs_volume_configuration {
-            file_system_id = data.aws_efs_file_system.efs_id.id
+            file_system_id = var.file_system_id
             root_directory = "/jenkins_home" #Set the root so that it starts from / and uses the value in containerPath to actually mount the EFS
         }
 

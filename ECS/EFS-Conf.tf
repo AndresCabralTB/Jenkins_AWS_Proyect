@@ -37,8 +37,8 @@ data "aws_security_group" "Baseline-SecurityGroup-EFS" {
 resource "aws_efs_mount_target" "efs_mount_target" {
   file_system_id    = data.aws_efs_file_system.efs_file_system_id.id
   subnet_id         = data.aws_subnet.subnet_A.id
-  #security_groups   = [data.aws_security_group.BastionHost_SG.id, module.Docker_Module.EFS-Security-Group-Id]
-  security_groups   = [module.Docker_Module.EFS-Security-Group-Id, data.aws_security_group.Baseline-SecurityGroup-EFS.id]
+  #security_groups   = [data.aws_security_group.BastionHost_SG.id, module.ECS_Module.EFS-Security-Group-Id]
+  security_groups   = [module.ECS_Module.EFS-Security-Group-Id, data.aws_security_group.Baseline-SecurityGroup-EFS.id]
 }
 
 # output "efs_system_id" {

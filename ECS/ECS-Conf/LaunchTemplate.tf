@@ -15,8 +15,9 @@ resource "aws_launch_template" "BastionHost_LaunchTemplate" {
   ebs_optimized = true
 
   iam_instance_profile {
-    name = data.aws_iam_instance_profile.BastionHostProfile.name
+    name = var.IAM_Instance_Profile
   }
+  
   image_id = "ami-096ef200a877f36af" #Default AWS Image
   instance_initiated_shutdown_behavior = "terminate"
   network_interfaces {
