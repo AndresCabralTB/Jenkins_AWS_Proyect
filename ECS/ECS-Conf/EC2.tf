@@ -20,7 +20,7 @@ resource "aws_instance" "EC2_Instance_Jenkins" {
       name = "EC2-Jenkins-LaunchTemplate-${var.project_environment}"
     } 
     associate_public_ip_address = true
-    availability_zone           = "us-east-1a"
+    availability_zone           = "us-east-1f"
     iam_instance_profile        =  data.aws_iam_instance_profile.Baseline-Instance-Profile.name
     instance_type               = "t3.small"
     user_data_replace_on_change = true

@@ -13,7 +13,6 @@ variable "efs_dns_name" {
 #Create the Jenkins Service
 resource "aws_ecs_service" "Jenkins-Service" {
     name                        = "jenkins-service-${var.project_environment}"
-    iam_role                    = data.aws_iam_instance_profile.Baseline-Instance-Profile.arn
     cluster                     = aws_ecs_cluster.docker-cluster.id
     task_definition             = aws_ecs_task_definition.jenkins-task.arn
     desired_count               = var.desired_tasks
@@ -22,7 +21,7 @@ resource "aws_ecs_service" "Jenkins-Service" {
     
     
     network_configuration {                                        # block, not = {}
-        assign_public_ip = true
+        #assign_public_ip = true
         security_groups  = [aws_security_group.Jenkins-Security-Group.id, var.Baseline-EC2-Security-Group-Id]
         subnets          = [var.subnet_a]             # must be a list
     }
