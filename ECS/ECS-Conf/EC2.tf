@@ -15,10 +15,10 @@ locals {
 }
 
 resource "aws_instance" "EC2_Instance_Jenkins" {
-    ami                         = "ami-0bbab131ebb18fcb4"
-    /* launch_template{
-      name = "BastionHost-LaunchTemplate-${var.project_environment}"
-    } */
+    #ami                         = "ami-0bbab131ebb18fcb4"
+     launch_template{
+      name = "EC2-Jenkins-LaunchTemplate-${var.project_environment}"
+    } 
     associate_public_ip_address = true
     availability_zone           = "us-east-1a"
     iam_instance_profile        =  data.aws_iam_instance_profile.Baseline-Instance-Profile.name
@@ -53,7 +53,7 @@ resource "aws_instance" "EC2_Instance_Jenkins" {
         sudo usermod -a -G docker ec2-user
     EOF
 
-    vpc_security_group_ids      = [aws_security_group.Jenkins-Security-Group.id, var.BastionHost_SecurityGroup_ID]
+    vpc_security_group_ids      = [aws_security_group.Jenkins-Security-Group.id, var.Baseline-EC2-Security-Group-Id]
     subnet_id                   = var.subnet_a
 
     root_block_device {

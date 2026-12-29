@@ -1,4 +1,4 @@
-variable "BastionHost_SecurityGroup_ID"{
+variable "Baseline-EC2-Security-Group-Id"{
     type = string
 }
 
@@ -23,7 +23,7 @@ resource "aws_ecs_service" "Jenkins-Service" {
     
     network_configuration {                                        # block, not = {}
         assign_public_ip = true
-        security_groups  = [aws_security_group.Jenkins-Security-Group.id, var.BastionHost_SecurityGroup_ID]
+        security_groups  = [aws_security_group.Jenkins-Security-Group.id, var.Baseline-EC2-Security-Group-Id]
         subnets          = [var.subnet_a]             # must be a list
     }
 }
