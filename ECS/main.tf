@@ -13,4 +13,5 @@ module "ECS_Module"{
     network_ip                      = var.network_ip
     jenkins_port                    = var.jenkins_port
     IAM_Instance_Profile            = var.iam_instance_profile
+    ecs-task-role                   = aws_iam_role.ecs-task-role.arn
 }

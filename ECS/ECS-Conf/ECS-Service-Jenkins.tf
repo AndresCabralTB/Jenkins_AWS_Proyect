@@ -35,8 +35,8 @@ resource "aws_ecs_task_definition" "jenkins-task" {
     requires_compatibilities = ["EC2"]     # required for Fargate
     cpu                      = "1024"           # task-level, not container-level
     memory                   = "2048"           # task-level
-    execution_role_arn       = data.aws_iam_role.ecs-task-role.arn
-    task_role_arn            = data.aws_iam_role.ecs-task-role.arn  # runtime permissions
+    execution_role_arn       = var.ecs-task-role
+    task_role_arn            = var.ecs-task-role  # runtime permissions
 
     volume {
         name = "jenkins-home"

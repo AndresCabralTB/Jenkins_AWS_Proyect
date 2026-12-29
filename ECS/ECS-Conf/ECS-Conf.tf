@@ -26,6 +26,10 @@ variable "subnet_a"{
   type = string
 }
 
+variable "ecs-task-role"{
+    type = string
+} 
+
 data "aws_vpc" "vpc"{
     filter {
         name   = "tag:Name"
