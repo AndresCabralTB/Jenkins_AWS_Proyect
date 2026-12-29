@@ -29,7 +29,7 @@ resource "aws_ecs_task_definition" "garafana-task" {
     volume {
         name = "garafana-lib"
         efs_volume_configuration {
-            file_system_id = var.efs_id
+            file_system_id = data.aws_efs_file_system.efs_id.id
             root_directory = "/garafana"
         }
     }

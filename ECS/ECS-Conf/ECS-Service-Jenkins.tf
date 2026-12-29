@@ -13,6 +13,7 @@ variable "efs_dns_name" {
 #Create the Jenkins Service
 resource "aws_ecs_service" "Jenkins-Service" {
     name                        = "jenkins-service-${var.project_environment}"
+    iam_role                    = data.aws_iam_instance_profile.Baseline-Instance-Profile.arn
     cluster                     = aws_ecs_cluster.docker-cluster.id
     task_definition             = aws_ecs_task_definition.jenkins-task.arn
     desired_count               = var.desired_tasks
@@ -30,8 +31,8 @@ resource "aws_ecs_service" "Jenkins-Service" {
 # Create the task definition for the Jenkins ECS Task
 resource "aws_ecs_task_definition" "jenkins-task" {
     family                   = var.project_environment
-    #network_mode             = "awsvpc"        # required for Fargate
-    #requires_compatibilities = ["FARGATE"]     # required for Fargate
+    network_mode             = "awsvpc"        # required for Fargate
+    requires_compatibilities = ["EC2"]     # required for Fargate
     cpu                      = "1024"           # task-level, not container-level
     memory                   = "2048"           # task-level
     execution_role_arn       = data.aws_iam_role.ecs-task-role.arn
@@ -39,12 +40,12 @@ resource "aws_ecs_task_definition" "jenkins-task" {
 
     volume {
         name = "jenkins-home"
-        /*efs_volume_configuration {
-            file_system_id = var.efs_id
+        efs_volume_configuration {
+            file_system_id = data.aws_efs_file_system.efs_id.id
             root_directory = "/jenkins_home" #Set the root so that it starts from / and uses the value in containerPath to actually mount the EFS
-        }*/
+        }
 
-        docker_volume_configuration {
+        /*docker_volume_configuration {
             scope = "shared"
             autoprovision = true
             driver = "local"
@@ -54,7 +55,7 @@ resource "aws_ecs_task_definition" "jenkins-task" {
                 "device"    = "${var.efs_dns_name}:/jenkins_home"
                 "o"         = "addr=${var.efs_dns_name},rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport"
             }
-        }
+        }*/
     }
 
     container_definitions = jsonencode([

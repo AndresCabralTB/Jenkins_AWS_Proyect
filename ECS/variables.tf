@@ -51,3 +51,8 @@ variable "network_ip"{
     type = string
     default = "0.0.0.0/0"
 }
+
+variable "iam_instance_profile"{
+    type = string
+    default = ""
+}

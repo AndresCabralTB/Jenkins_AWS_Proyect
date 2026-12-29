@@ -2,6 +2,7 @@
 module "VPC_Module" {
   source              = "./VPC-Conf"
   project_environment = var.project_environment
+  vpc_id               = ""
 }
 
 module "EC2_Module" {

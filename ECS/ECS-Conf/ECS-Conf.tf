@@ -18,10 +18,6 @@ variable "garafana_image_name"{
   type = string
 }
 
-variable "efs_id"{
-    type = string
-}
-
 variable "enable_garafana" {
     type = bool
 }
