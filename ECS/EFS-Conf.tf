@@ -16,10 +16,6 @@ data "aws_efs_file_system" "efs_file_system_id" {
   file_system_id = "fs-0dd2c88f4b3f57e1b"
 }
 
-data "aws_iam_role" "ecs-task-role"{
-    name = "ecs-role-${var.project_environment}"
-}
-
 #This is the security group that allows the EFS (or any other) to be mounted to the Baseline EC2 Instance
 data "aws_security_group" "Baseline-SecurityGroup-EFS" {
   id = "sg-00a8493e787c70824"

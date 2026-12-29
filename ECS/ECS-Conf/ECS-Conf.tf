@@ -33,10 +33,6 @@ data "aws_vpc" "vpc"{
   }
 }
 
-data "aws_iam_role" "ecs-task-role"{
-    name = "ecs-role-${var.project_environment}"
-}
-
 #Create the ECS Cluster for all PROD ECS Services
 resource "aws_ecs_cluster" "docker-cluster" {
     name = "containers-cluster-${var.project_environment}"
