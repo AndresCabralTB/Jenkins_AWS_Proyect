@@ -16,7 +16,7 @@ locals {
 
 resource "aws_instance" "EC2_Instance_Jenkins" {
     #ami                         = "ami-0bbab131ebb18fcb4"
-     launch_template{
+    launch_template{
       name = "EC2-Jenkins-LaunchTemplate-${var.project_environment}"
     } 
     associate_public_ip_address = true
@@ -33,7 +33,13 @@ resource "aws_instance" "EC2_Instance_Jenkins" {
     #}
     user_data = <<-EOF
         #!/bin/bash
+        sudo yum update -y
+        sudo yum install docker -y
+        sudo service docker start
+        sudo usermod -a -G docker ec2-user
+        echo "ECS_CLUSTER=${aws_ecs_cluster.docker-cluster.name}" >> /etc/ecs/ecs.config
 
+        sudo su - ec2-user
         set -e
         JENKINS_HOME=${local.Jenkins_Home}
         EFS_ID=${var.file_system_id}
@@ -46,11 +52,6 @@ resource "aws_instance" "EC2_Instance_Jenkins" {
 
         systemctl daemon-reload
         mount -a
-
-        sudo yum update -y
-        sudo yum install docker -y
-        sudo service docker start
-        sudo usermod -a -G docker ec2-user
     EOF
 
     vpc_security_group_ids      = [aws_security_group.Jenkins-Security-Group.id, var.Baseline-EC2-Security-Group-Id]
