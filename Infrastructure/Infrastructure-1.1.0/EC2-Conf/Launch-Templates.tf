@@ -8,8 +8,8 @@ resource "aws_launch_template" "BastionHost_LaunchTemplate" {
     cpu_credits = "standard"
   }
 
-  disable_api_stop        = true
-  disable_api_termination = true
+  #disable_api_stop        = true
+  #disable_api_termination = true
 
   ebs_optimized = true
 
