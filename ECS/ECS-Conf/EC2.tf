@@ -17,7 +17,7 @@ locals {
 resource "aws_instance" "EC2_Instance_Jenkins" {
     #ami                         = "ami-0bbab131ebb18fcb4"
     launch_template{
-      name = "EC2-Jenkins-LaunchTemplate-${var.project_environment}"
+      name = aws_launch_template.BastionHost_LaunchTemplate.name
     } 
     associate_public_ip_address = true
     availability_zone           = "us-east-1f"

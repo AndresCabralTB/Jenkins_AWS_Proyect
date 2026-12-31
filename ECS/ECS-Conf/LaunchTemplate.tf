@@ -25,7 +25,7 @@ resource "aws_launch_template" "BastionHost_LaunchTemplate" {
   }
 
   placement {
-    availability_zone = "us-east-1a"
+    availability_zone = "us-east-1f"
   }
   tag_specifications {
     resource_type = "instance"
