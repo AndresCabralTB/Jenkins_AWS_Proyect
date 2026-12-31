@@ -33,20 +33,20 @@ resource "aws_instance" "EC2_Instance_Jenkins" {
     #}
     user_data = <<-EOF
         #!/bin/bash
+        sudo yum install -y amazon-efs-utils
         sudo yum update -y
         sudo yum install docker -y
         sudo service docker start
         sudo usermod -a -G docker ec2-user
+        touch /etc/ecs/ecs.config
         echo "ECS_CLUSTER=${aws_ecs_cluster.docker-cluster.name}" >> /etc/ecs/ecs.config
 
-        sudo su - ec2-user
-        set -e
-        JENKINS_HOME=${local.Jenkins_Home}
-        EFS_ID=${var.file_system_id}
+        export JENKINS_HOME=${local.Jenkins_Home}
+        export EFS_ID=${var.file_system_id}
 
         mkdir -p "$JENKINS_HOME"
         chown 1000:1000 "$JENKINS_HOME"
-
+        
         grep -q " $JENKINS_HOME " /etc/fstab || \
             echo "$EFS_ID:/ $JENKINS_HOME efs _netdev,tls,nofail,x-systemd.automount 0 0" >> /etc/fstab
 
