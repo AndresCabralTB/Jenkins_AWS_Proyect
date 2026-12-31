@@ -9,8 +9,8 @@ resource "aws_launch_template" "BastionHost_LaunchTemplate" {
     cpu_credits = "standard"
   }
 
-  disable_api_stop        = true
-  disable_api_termination = true
+  disable_api_stop        = false #When set to true, it prevents the EC2 instance from being accidentally stopped via the AWS Console, CLI, or API
+  disable_api_termination = false
 
   ebs_optimized = true
 
