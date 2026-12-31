@@ -18,7 +18,7 @@ resource "aws_launch_template" "BastionHost_LaunchTemplate" {
     name = var.IAM_Instance_Profile
   }
   
-  image_id = "ami-096ef200a877f36af" #Default AWS Image
+  image_id = "ami-0ca63348a6bc46da3" #ECS-OPTIMIZED
   instance_initiated_shutdown_behavior = "terminate"
   network_interfaces {
     associate_public_ip_address = true
