@@ -3,7 +3,7 @@
 ENV=$1 
 ACTION=$2
 
-if [ -! -z $ENV ]; then    
+if [ ! -z $ENV ]; then    
     if [ $ACTION == "deploy" ]; then
         echo "Deploying..."
         terraform init
