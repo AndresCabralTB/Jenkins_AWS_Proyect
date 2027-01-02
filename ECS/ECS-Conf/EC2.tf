@@ -24,6 +24,7 @@ resource "aws_instance" "EC2_Instance_Jenkins" {
     iam_instance_profile        =  data.aws_iam_instance_profile.Baseline-Instance-Profile.name
     instance_type               = "t3.medium"
     user_data_replace_on_change = true
+    key_name                    = "EC2-Jenkins-Instance"
     timeouts {
         create = "15m"  # Increases wait time to 15 minutes
       }
