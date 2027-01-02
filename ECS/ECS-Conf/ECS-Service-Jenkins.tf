@@ -19,7 +19,6 @@ resource "aws_ecs_service" "Jenkins-Service" {
     launch_type                 = "EC2"  # or "EC2"
     enable_execute_command      = true        # add to allow connections to the docker container
     
-    
     network_configuration {                                        # block, not = {}
         #assign_public_ip = true
         security_groups  = [aws_security_group.Jenkins-Security-Group.id, var.Baseline-EC2-Security-Group-Id]
@@ -30,7 +29,7 @@ resource "aws_ecs_service" "Jenkins-Service" {
 # Create the task definition for the Jenkins ECS Task
 resource "aws_ecs_task_definition" "jenkins-task" {
     family                   = var.project_environment
-    network_mode             = "awsvpc"        # required for Fargate
+    network_mode             = "host"        # required for Fargate
     requires_compatibilities = ["EC2"]     # required for Fargate
     cpu                      = "1024"           # task-level, not container-level
     memory                   = "2048"           # task-level
