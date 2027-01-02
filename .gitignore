@@ -33,3 +33,6 @@ Docker/Volumes/jenkins-data-backup.tar.gz
 
 # Ips
 Infrastructure/envs/ips.tfvars
+
+#KEYS
+keys/*
