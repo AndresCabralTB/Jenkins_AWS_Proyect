@@ -22,7 +22,7 @@ resource "aws_instance" "EC2_Instance_Jenkins" {
     associate_public_ip_address = true
     availability_zone           = "us-east-1f"
     iam_instance_profile        =  data.aws_iam_instance_profile.Baseline-Instance-Profile.name
-    instance_type               = "t3.small"
+    instance_type               = "t3.medium"
     user_data_replace_on_change = true
     timeouts {
         create = "15m"  # Increases wait time to 15 minutes
