@@ -68,4 +68,8 @@ resource "aws_instance" "EC2_Instance_Jenkins" {
             Name = "Jenkins-ec2-root-block-device-${var.project_environment}"
         }
     }
+
+    tags = {
+        Name = "Jenkins-EC2-${var.project_environment}"
+    }
 }

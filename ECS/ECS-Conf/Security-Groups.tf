@@ -49,14 +49,17 @@ resource "aws_security_group" "Jenkins-Security-Group" {
   }
 }
 
-# resource "aws_vpc_security_group_ingress_rule" "Jenkins-Ingress-Rules" {
-#   security_group_id                     = aws_security_group.Jenkins-Security-Group.id
-#   #referenced_security_group_id          = aws_security_group.EFS-Security-Group.id
-#   cidr_ipv4                             = "0.0.0.0/0"
-#   from_port                             = 8080
-#   ip_protocol                           = "tcp"
-#   to_port                               = 8080
-# }
+resource "aws_vpc_security_group_ingress_rule" "Jenkins-Ingress-Rules-Baseline-EC2" {
+  security_group_id                     = aws_security_group.Jenkins-Security-Group.id
+  referenced_security_group_id          = var.Baseline-EC2-Security-Group-Id
+  from_port                             = 22
+  ip_protocol                           = "tcp"
+  to_port                               = 22
+
+  tags = {
+    Name = "Jenkins-Baseline-EC2-Security-Group-${var.project_environment}"
+  }
+}
 
 resource "aws_vpc_security_group_ingress_rule" "Jenkins-Ingress-Rules-Network-Ip" {
   security_group_id                     = aws_security_group.Jenkins-Security-Group.id
@@ -78,6 +81,10 @@ resource "aws_vpc_security_group_egress_rule" "Jenkins-Engress-Rules" {
   from_port                             = 2049
   ip_protocol                           = "tcp"
   to_port                               = 2049
+
+  tags = {
+    Name = "Jenkins-EFS-Egress-${var.project_environment}"
+  }
 }
 
 output "EFS-Security-Group-Id"{
