@@ -3,9 +3,7 @@
 ENV=$1 
 ACTION=$2
 
-if [ -z $ENV ]; then
-    echo "Enter environment: ./terraform_compile.sh {ENV} {ACTION}"
-    
+if [ -! -z $ENV ]; then    
     if [ $ACTION == "deploy" ]; then
         echo "Deploying..."
         terraform init
@@ -20,6 +18,8 @@ if [ -z $ENV ]; then
         terraform plan --destroy -var-file=envs/${ENV}.tfvars -out=tfplan
         terraform apply "tfplan"
     else
-        echo "Enter environment: ./terraform_compile.sh {ENV} {ACTION}"
+        echo "Usage: ./terraform_compile.sh {ENV} {ACTION}"
     fi
+else 
+    echo "Usage: ./terraform_compile.sh {ENV} {ACTION}"
 fi
